@@ -97,4 +97,21 @@ describe('TaskContext', () => {
     expect(stored).toHaveLength(1)
     expect(stored[0].title).toBe('Test task')
   })
+
+  it('picks up tasks that were saved in another tab', () => {
+    render(
+      <TaskProvider>
+        <TestComponent />
+      </TaskProvider>
+    )
+    localStorage.setItem(
+      'taskflow-tasks',
+      JSON.stringify([{ id: '9', title: 'From another tab', completed: false }])
+    )
+    fireEvent(window, new StorageEvent('storage', { key: 'taskflow-tasks' }))
+    expect(screen.getByText('From another tab')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('Add Task'))
+    expect(JSON.parse(localStorage.getItem('taskflow-tasks'))).toHaveLength(2)
+  })
 })
