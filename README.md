@@ -15,7 +15,7 @@
 ![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)
+![License: Non-Commercial](https://img.shields.io/badge/License-Non--Commercial-orange.svg?style=flat)
 
 ---
 
@@ -44,8 +44,7 @@
 ```
 taskflow-frontend/
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   └── logo.svg
 ├── src/
 │   ├── components/
 │   │   ├── Header.jsx                → Navbar ជាប់ខាងលើ
@@ -92,8 +91,6 @@ taskflow-frontend/
 │   ├── i18n/
 │   │   ├── translations.js           → ពាក្យខ្មែរ និង English
 │   │   └── extraTranslations.js
-│   ├── hooks/
-│   │   └── useTasks.js
 │   ├── utils/
 │   │   ├── localStorage.js
 │   │   ├── date.js
@@ -126,7 +123,7 @@ taskflow-frontend/
 | គ្រាប់ចុច | មុខងារ |
 |---|---|
 | `Enter` | បន្ថែមការងារក្នុង popup ឬរក្សាទុកឈ្មោះដែលកំពុងកែលឿន |
-| `Esc` | បិទ popup បន្ថែម និង popup កែប្រែ |
+| `Esc` | បិទ popup បន្ថែម និង popup កែប្រែ ហើយរក្សាទុក រួចបិទ popup Notes |
 | `Tab` / `Shift + Tab` | ផ្លាស់ទីរវាងប៊ូតុង និងប្រអប់បញ្ចូល |
 | ចុចពីរដងលើចំណងជើង | កែឈ្មោះការងារលឿន |
 
@@ -185,7 +182,7 @@ taskflow-frontend/
 
 ## 📄 License
 
-**MIT License:** អ្នកអាចប្រើ ចម្លង កែប្រែ និងចែកចាយកូដនេះដោយសេរី ឲ្យតែរក្សាទុកសេចក្តីជូនដំណឹង Copyright និង License។ មើលព័ត៌មានលម្អិតក្នុងឯកសារ [LICENSE](LICENSE)។
+**Non-Commercial License:** អ្នកអាចប្រើ កែប្រែ និងចែកចាយកូដនេះដោយឥតគិតថ្លៃ សម្រាប់តែគោលបំណងមិនមែនពាណិជ្ជកម្ម ហើយត្រូវរក្សាទុក Copyright និង License ដូចមានចែងក្នុងឯកសារ [LICENSE](LICENSE)។
 
 ---
 
