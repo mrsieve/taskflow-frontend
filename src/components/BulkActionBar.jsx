@@ -32,7 +32,7 @@ function BulkActionBar({ selectedCount, onComplete, onDelete, onClear }) {
             <button
               onClick={onDelete}
               aria-label={t('bulk.deleteLabel')}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-red-600 bg-white dark:bg-slate-800 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-red-600 dark:text-red-400 bg-white dark:bg-slate-800 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
             >
               <Trash2 className="w-4 h-4" />
               {t('bulk.delete')}
