@@ -1,4 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from 'recharts'
+import { useLanguage } from '../context/LanguageContext'
 
 const PRIORITY_COLORS = {
   Low: '#22c55e',
@@ -7,6 +8,8 @@ const PRIORITY_COLORS = {
 }
 
 function PriorityBarChart({ data }) {
+  const { t } = useLanguage()
+
   return (
     <ResponsiveContainer width="100%" height={220}>
       <BarChart data={data}>
@@ -14,7 +17,7 @@ function PriorityBarChart({ data }) {
         <XAxis dataKey="label" tick={{ fontSize: 12 }} />
         <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
         <Tooltip />
-        <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+        <Bar dataKey="count" name={t('analytics.taskCount')} radius={[6, 6, 0, 0]}>
           {data.map((entry) => (
             <Cell key={entry.name} fill={PRIORITY_COLORS[entry.name]} />
           ))}

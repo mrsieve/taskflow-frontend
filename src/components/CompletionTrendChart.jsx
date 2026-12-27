@@ -1,6 +1,9 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
+import { useLanguage } from '../context/LanguageContext'
 
 function CompletionTrendChart({ data }) {
+  const { t } = useLanguage()
+
   return (
     <ResponsiveContainer width="100%" height={220}>
       <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -16,6 +19,7 @@ function CompletionTrendChart({ data }) {
         <Line
           type="monotone"
           dataKey="completed"
+          name={t('stats.completedLabel')}
           stroke="#6366f1"
           strokeWidth={2}
           dot={{ r: 4 }}
