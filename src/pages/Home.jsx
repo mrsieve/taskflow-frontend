@@ -14,7 +14,7 @@ import { formatLongDate } from '../utils/date'
 import { getGreetingKey } from '../utils/greeting'
 
 function Home() {
-  const { tasks, isLoading, bulkComplete, bulkDelete } = useTasks()
+  const { tasks, isLoading, bulkComplete, bulkDelete, bulkRestore } = useTasks()
   const { showToast } = useToast()
   const { t, locale } = useLanguage()
   const [filter, setFilter] = useState('All')
@@ -77,8 +77,15 @@ function Home() {
   }
 
   const handleBulkDelete = () => {
-    bulkDelete(visibleSelectedIds)
-    showToast(t('toast.bulkTrashed', { count: visibleSelectedIds.length }), 'delete')
+    const deletedIds = visibleSelectedIds
+    bulkDelete(deletedIds)
+    showToast(t('toast.bulkTrashed', { count: deletedIds.length }), 'delete', {
+      duration: 5000,
+      action: {
+        label: t('toast.undo'),
+        onClick: () => bulkRestore(deletedIds),
+      },
+    })
     setSelectedIds([])
     setSelectionMode(false)
   }
