@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Pencil, Trash2, AlertTriangle, StickyNote, Calendar, Check } from 'lucide-react'
 import { useTasks } from '../context/TaskContext'
 import { useToast } from '../context/ToastContext'
@@ -14,6 +14,9 @@ const ACCENT = {
   medium: 'bg-amber-400',
   high: 'bg-rose-500',
 }
+
+// Wait this long after a click to see whether it becomes a double click.
+const DOUBLE_CLICK_DELAY = 250
 
 function CheckControl({ checked, onChange, label, square = false }) {
   return (
@@ -43,6 +46,32 @@ function TaskItem({ task, selectionMode = false, isSelected = false, onToggleSel
   const [editValue, setEditValue] = useState(task.title)
   const [showDetail, setShowDetail] = useState(false)
   const [showEdit, setShowEdit] = useState(false)
+
+  const clickTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(clickTimer.current), [])
+
+  const handleTitleClick = (e) => {
+    if (selectionMode) {
+      onToggleSelect(task.id)
+      return
+    }
+    clearTimeout(clickTimer.current)
+    // detail is 0 when the click comes from the keyboard, so open right away.
+    if (e.detail === 0) {
+      setShowDetail(true)
+    } else if (e.detail === 1) {
+      clickTimer.current = setTimeout(() => setShowDetail(true), DOUBLE_CLICK_DELAY)
+    }
+  }
+
+  const handleTitleDoubleClick = (e) => {
+    e.stopPropagation()
+    if (selectionMode) return
+    clearTimeout(clickTimer.current)
+    setEditValue(task.title)
+    setIsEditing(true)
+  }
 
   const handleSave = () => {
     if (editValue.trim() && editValue.trim() !== task.title) {
@@ -116,13 +145,8 @@ function TaskItem({ task, selectionMode = false, isSelected = false, onToggleSel
             <>
               <div className="flex items-start gap-2">
                 <button
-                  onClick={() =>
-                    selectionMode ? onToggleSelect(task.id) : setShowDetail(true)
-                  }
-                  onDoubleClick={(e) => {
-                    e.stopPropagation()
-                    if (!selectionMode) setIsEditing(true)
-                  }}
+                  onClick={handleTitleClick}
+                  onDoubleClick={handleTitleDoubleClick}
                   className={`break-words text-left text-base font-medium leading-snug focus:outline-none focus-visible:underline ${
                     task.completed
                       ? 'text-slate-400 line-through dark:text-slate-500'
