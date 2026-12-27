@@ -1,27 +1,36 @@
+import { useState } from 'react'
 import { RotateCcw, XCircle, Trash2 } from 'lucide-react'
 import { useTasks } from '../context/TaskContext'
 import { useToast } from '../context/ToastContext'
 import { useLanguage } from '../context/LanguageContext'
 import EmptyState from '../components/EmptyState'
+import ConfirmModal from '../components/ConfirmModal'
 import { formatDate } from '../utils/date'
 
 function Trash() {
   const { trashedTasks, restoreTask, permanentlyDeleteTask, emptyTrash } = useTasks()
   const { showToast } = useToast()
   const { t, locale } = useLanguage()
+  const [taskIdToDelete, setTaskIdToDelete] = useState(null)
+  const [confirmEmpty, setConfirmEmpty] = useState(false)
+
+  // Undefined when the task has left the trash (for example restored in another tab).
+  const taskToDelete = trashedTasks.find((task) => task.id === taskIdToDelete)
 
   const handleRestore = (id) => {
     restoreTask(id)
     showToast(t('toast.restored'), 'success')
   }
 
-  const handlePermanentDelete = (id) => {
-    permanentlyDeleteTask(id)
+  const handlePermanentDelete = () => {
+    permanentlyDeleteTask(taskToDelete.id)
+    setTaskIdToDelete(null)
     showToast(t('toast.permanentlyDeleted'), 'delete')
   }
 
   const handleEmptyTrash = () => {
     emptyTrash()
+    setConfirmEmpty(false)
     showToast(t('toast.trashEmptied'), 'delete')
   }
 
@@ -33,7 +42,7 @@ function Trash() {
         </h2>
         {trashedTasks.length > 0 && (
           <button
-            onClick={handleEmptyTrash}
+            onClick={() => setConfirmEmpty(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
           >
             <Trash2 className="w-4 h-4" />
@@ -70,7 +79,7 @@ function Trash() {
                   {t('trash.restore')}
                 </button>
                 <button
-                  onClick={() => handlePermanentDelete(task.id)}
+                  onClick={() => setTaskIdToDelete(task.id)}
                   aria-label={t('trash.deleteForeverLabel', { title: task.title })}
                   className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"
                 >
@@ -81,6 +90,26 @@ function Trash() {
             </div>
           ))}
         </div>
+      )}
+
+      {taskToDelete && (
+        <ConfirmModal
+          title={t('confirm.deleteTitle')}
+          message={t('confirm.deleteMessage', { title: taskToDelete.title })}
+          confirmLabel={t('trash.deleteForever')}
+          onConfirm={handlePermanentDelete}
+          onCancel={() => setTaskIdToDelete(null)}
+        />
+      )}
+
+      {confirmEmpty && trashedTasks.length > 0 && (
+        <ConfirmModal
+          title={t('confirm.emptyTitle')}
+          message={t('confirm.emptyMessage', { count: trashedTasks.length })}
+          confirmLabel={t('trash.empty')}
+          onConfirm={handleEmptyTrash}
+          onCancel={() => setConfirmEmpty(false)}
+        />
       )}
     </div>
   )
