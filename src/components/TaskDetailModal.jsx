@@ -13,17 +13,22 @@ function TaskDetailModal({ task, onClose }) {
   const { t, locale } = useLanguage()
   const [notes, setNotes] = useState(task.notes || '')
 
-  useEffect(() => {
-    setNotes(task.notes || '')
-  }, [task])
-
   const handleSave = () => {
-    if (notes !== task.notes) {
+    if (notes !== (task.notes || '')) {
       updateNotes(task.id, notes)
       showToast(t('toast.notesSaved'), 'edit')
     }
     onClose()
   }
+
+  // Escape saves and closes, the same as the X button and the backdrop.
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') handleSave()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  })
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) handleSave()
