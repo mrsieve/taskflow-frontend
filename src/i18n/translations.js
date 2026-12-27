@@ -110,6 +110,7 @@ export const translations = {
     'analytics.byPriority': 'Tasks by Priority',
     'analytics.trend': 'Completed Tasks (Last 7 Days)',
     'analytics.noData': 'No data to display yet',
+    'analytics.taskCount': 'Tasks',
 
     'about.title': 'About TaskFlow',
     'about.intro':
@@ -117,7 +118,7 @@ export const translations = {
     'about.featuresTitle': 'Key Features',
     'about.feature1': 'Add, edit, and organize tasks with priorities and due dates',
     'about.feature2': 'Filter tasks by status and search by keyword',
-    'about.feature3': 'Group tasks into custom categories',
+    'about.feature3': 'Group tasks by category',
     'about.feature4': 'Track completion progress with a visual stats dashboard',
     'about.feature5': 'Switch between light and dark mode, with your preference saved',
     'about.feature6': 'Restore deleted tasks from the trash before they are removed for good',
@@ -206,7 +207,7 @@ export const translations = {
     'bulk.selectedMany': 'បានជ្រើសរើស {count} ការងារ',
     'bulk.complete': 'បញ្ចប់',
     'bulk.delete': 'លុប',
-    'bulk.completeLabel': 'សម្គាល់ការងារដែលបានជ្រើសថាបានបញ្ចប់',
+    'bulk.completeLabel': 'សម្គាល់ការងារដែលបានជ្រើសរើស ថាបានបញ្ចប់',
     'bulk.deleteLabel': 'លុបការងារដែលបានជ្រើសរើស',
     'bulk.clearLabel': 'សម្អាតការជ្រើសរើស',
 
@@ -229,7 +230,7 @@ export const translations = {
     'trash.empty': 'សម្អាតធុងសម្រាម',
     'trash.restore': 'ស្តារ',
     'trash.deleteForever': 'លុបជាអចិន្ត្រៃយ៍',
-    'trash.deletedOn': 'បានលុបនៅ {date}',
+    'trash.deletedOn': 'បានលុបនៅថ្ងៃទី {date}',
     'trash.listLabel': 'ការងារក្នុងធុងសម្រាម',
     'trash.restoreLabel': 'ស្តារការងារ: {title}',
     'trash.deleteForeverLabel': 'លុបការងារជាអចិន្ត្រៃយ៍: {title}',
@@ -239,6 +240,7 @@ export const translations = {
     'analytics.byPriority': 'ការងារតាមអាទិភាព',
     'analytics.trend': 'ការងារដែលបានបញ្ចប់ (7 ថ្ងៃចុងក្រោយ)',
     'analytics.noData': 'មិនទាន់មានទិន្នន័យសម្រាប់បង្ហាញ',
+    'analytics.taskCount': 'ចំនួនការងារ',
 
     'about.title': 'អំពី TaskFlow',
     'about.intro':
@@ -251,7 +253,7 @@ export const translations = {
     'about.feature5': 'ប្តូររវាងរបៀបភ្លឺ និងងងឹត ហើយចងចាំការជ្រើសរើសរបស់អ្នក',
     'about.feature6': 'ស្តារការងារដែលបានលុបពីធុងសម្រាម មុនពេលលុបចោលជាអចិន្ត្រៃយ៍',
     'about.feature7': 'ប្តូររវាងភាសាអង់គ្លេស និងភាសាខ្មែរ',
-    'about.builtWith': 'បង្កើតដោយ',
+    'about.builtWith': 'បច្ចេកវិទ្យាដែលប្រើ',
     'about.storageTitle': 'ការរក្សាទុកទិន្នន័យ',
     'about.storageText':
       'ការងារទាំងអស់ត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នកដោយប្រើ localStorage។ មិនចាំបាច់មានគណនី ឬម៉ាស៊ីនមេទេ ហើយទិន្នន័យរបស់អ្នកស្ថិតនៅលើឧបករណ៍របស់អ្នកជានិច្ច។',
