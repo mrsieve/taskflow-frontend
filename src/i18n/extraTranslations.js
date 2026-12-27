@@ -9,6 +9,11 @@ export const extraTranslations = {
 
     'add.title': 'Add New Task',
 
+    'confirm.deleteTitle': 'Delete this task forever?',
+    'confirm.deleteMessage': '"{title}" will be permanently deleted. This cannot be undone.',
+    'confirm.emptyTitle': 'Empty the trash?',
+    'confirm.emptyMessage': 'Tasks to be permanently deleted: {count}. This cannot be undone.',
+
     'home.summaryNone': 'Your list is empty. Press Add Task to create your first one.',
     'home.summaryOne': '1 task left to finish',
     'home.summaryLeft': '{count} tasks left to finish',
@@ -31,6 +36,11 @@ export const extraTranslations = {
     'greeting.night': 'រាត្រីសួស្តី',
 
     'add.title': 'បន្ថែមការងារថ្មី',
+
+    'confirm.deleteTitle': 'លុបការងារនេះជាអចិន្ត្រៃយ៍?',
+    'confirm.deleteMessage': '"{title}" នឹងត្រូវលុបជាអចិន្ត្រៃយ៍ ហើយមិនអាចយកមកវិញបានទេ។',
+    'confirm.emptyTitle': 'សម្អាតធុងសម្រាម?',
+    'confirm.emptyMessage': 'ការងារ {count} នឹងត្រូវលុបជាអចិន្ត្រៃយ៍ ហើយមិនអាចយកមកវិញបានទេ។',
 
     'home.summaryNone': 'បញ្ជីរបស់អ្នកទទេ។ ចុចប៊ូតុង "បន្ថែមការងារ" ដើម្បីបង្កើតការងារដំបូង។',
     'home.summaryOne': 'នៅសល់ 1 ការងារត្រូវបញ្ចប់',
