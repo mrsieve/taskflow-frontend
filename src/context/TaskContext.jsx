@@ -24,6 +24,7 @@ export function TaskProvider({ children }) {
       title,
       notes: '',
       completed: false,
+      completedAt: null,
       priority,
       dueDate,
       category,
@@ -37,7 +38,13 @@ export function TaskProvider({ children }) {
   const toggleTask = (id) => {
     setTasks((prev) =>
       prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
+        task.id === id
+          ? {
+              ...task,
+              completed: !task.completed,
+              completedAt: task.completed ? null : new Date().toISOString(),
+            }
+          : task
       )
     )
   }
@@ -91,9 +98,12 @@ export function TaskProvider({ children }) {
 
   /** Marks multiple tasks as completed at once. */
   const bulkComplete = (ids) => {
+    const now = new Date().toISOString()
     setTasks((prev) =>
       prev.map((task) =>
-        ids.includes(task.id) ? { ...task, completed: true } : task
+        ids.includes(task.id) && !task.completed
+          ? { ...task, completed: true, completedAt: now }
+          : task
       )
     )
   }

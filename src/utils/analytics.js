@@ -59,8 +59,9 @@ export function getCompletionTrend(tasks, locale = 'en-US') {
 
     const completed = tasks.filter((task) => {
       if (!task.completed) return false
-      const created = new Date(task.createdAt)
-      return created >= day && created < nextDay
+      // Tasks completed before completedAt existed fall back to createdAt.
+      const finished = new Date(task.completedAt || task.createdAt)
+      return finished >= day && finished < nextDay
     }).length
 
     return {
