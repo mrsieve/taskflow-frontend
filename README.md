@@ -21,14 +21,14 @@
 
 ## ✨ Features
 
-- **គ្រប់គ្រងការងារ**: បន្ថែមការងារតាមប៊ូតុង **Add Task** (បើក popup), កែព័ត៌មានទាំងអស់ក្នុង popup, ចុចពីរដងលើចំណងជើងដើម្បីកែឈ្មោះលឿន និងចុចលើការងារដើម្បីមើលឬសរសេរ **Notes**
-- **Priority / Category / Due Date**: អាទិភាព Low, Medium, High ជា Badge ពណ៌ ប្រភេទ (General, Work, Personal, Shopping, Health) និងសញ្ញាព្រមាន **Overdue** ពេលហួសកំណត់
-- **Filter និង Search**: ត្រងតាម All, Active, Completed មានលេខរាប់ ហើយស្វែងរកតាមឈ្មោះភ្លាមៗ
-- **Select Mode**: ជ្រើសរើសការងារច្រើន ដើម្បី Complete ឬ Delete ព្រមគ្នា
-- **ធុងសម្រាម (Trash)**: លុបបណ្តោះអាសន្ន, Restore, លុបជាអចិន្ត្រៃយ៍ ឬសម្អាតទាំងអស់ ហើយមានប៊ូតុង **Undo** ក្នុង Toast ភ្លាមៗក្រោយលុប
-- **Stats Dashboard**: របារវឌ្ឍនភាព និងភាគរយ ក្លាយជាពណ៌បៃតងពេលបញ្ចប់ ១០០% ព្រមទាំងប្រអប់ស្ថិតិ កំពុងធ្វើ, បានបញ្ចប់, សរុប
-- **Analytics**: ក្រាហ្វិក Donut តាមប្រភេទ (មានលេខសរុបនៅកណ្តាល, Legend តាមលំដាប់, Hover Highlight), Bar Chart តាមអាទិភាព និង Line Chart ការងារបញ្ចប់ក្នុង ៧ ថ្ងៃចុងក្រោយ
-- **ខ្មែរ / English**: ប្តូរភាសាបានភ្លាមៗ ឈ្មោះថ្ងៃ និងខែខ្មែរសរសេរដោយខ្លួនឯង ហើយមានពាក្យស្វាគមន៍ ៤ ពេល (អរុណសួស្តី, សួស្តីពេលរសៀល, សួស្តីពេលល្ងាច, រាត្រីសួស្តី)
+- **គ្រប់គ្រងការងារ**: បន្ថែម និងកែការងារក្នុង popup, ចុចពីរដងលើចំណងជើងដើម្បីប្តូរឈ្មោះលឿន និងចុចលើការងារដើម្បីមើល ឬសរសេរ **Notes**
+- **Priority / Category / Due Date**: កំណត់អាទិភាព (Low, Medium, High) ជា Badge ពណ៌, ប្រភេទ (General, Work, Personal, Shopping, Health) និងថ្ងៃកំណត់ ដែលបង្ហាញសញ្ញា **Overdue** ពេលហួសកំណត់
+- **Filter និង Search**: ត្រងតាម All, Active, Completed ជាមួយចំនួនការងារ និងស្វែងរកតាមឈ្មោះបានភ្លាមៗ
+- **Select Mode**: ជ្រើសរើសការងារច្រើន ដើម្បី Complete ឬ Delete ក្នុងពេលតែមួយ
+- **ធុងសម្រាម (Trash)**: Restore, លុបជាអចិន្ត្រៃយ៍ ឬសម្អាតទាំងអស់ ព្រមទាំងមានប៊ូតុង **Undo** ភ្លាមៗក្រោយលុប
+- **Stats Dashboard**: បង្ហាញចំនួនការងារកំពុងធ្វើ, បានបញ្ចប់ និងសរុប ជាមួយរបារវឌ្ឍនភាពដែលប្តូរជាពណ៌បៃតងពេលដល់ 100%
+- **Analytics**: Donut Chart តាមប្រភេទ (មានចំនួនសរុប, Legend និង Hover Highlight), Bar Chart តាមអាទិភាព និង Line Chart នៃការងារបានបញ្ចប់ក្នុង 7 ថ្ងៃចុងក្រោយ
+- **ខ្មែរ / English**: ប្តូរភាសាបានភ្លាមៗ មានឈ្មោះថ្ងៃ និងខែជាភាសាខ្មែរ ព្រមទាំងពាក្យស្វាគមន៍ 4 ពេល (អរុណសួស្តី, សួស្តីពេលរសៀល, សួស្តីពេលល្ងាច, រាត្រីសួស្តី)
 - **Dark Mode**: ប្តូរភ្លឺ / ងងឹត ដោយចុចប៊ូតុងតែមួយ
 - **Responsive**: ដំណើរការលើ Laptop, Tablet និងទូរស័ព្ទ
 - **Accessibility**: ARIA Labels, Focus States និងប្រើ Keyboard បាន
@@ -74,13 +74,16 @@ taskflow-frontend/
 │   │   ├── ThemeToggle.jsx
 │   │   ├── LanguageToggle.jsx
 │   │   ├── ToastContainer.jsx
+│   │   ├── ConfirmModal.jsx          → Popup សួរបញ្ជាក់មុនលុប
 │   │   ├── ErrorBoundary.jsx
 │   │   └── EmptyState.jsx
 │   ├── pages/
 │   │   ├── Home.jsx
 │   │   ├── Analytics.jsx
 │   │   ├── About.jsx
-│   │   └── Trash.jsx
+│   │   ├── Home.test.jsx
+│   │   ├── Trash.jsx
+│   │   └── Trash.test.jsx
 │   ├── context/
 │   │   ├── TaskContext.jsx           → ការងារ និង CRUD
 │   │   ├── TaskContext.test.jsx
@@ -182,7 +185,7 @@ taskflow-frontend/
 
 ## 📄 License
 
-**Non-Commercial License:** អ្នកអាចប្រើ កែប្រែ និងចែកចាយកូដនេះដោយឥតគិតថ្លៃ សម្រាប់តែគោលបំណងមិនមែនពាណិជ្ជកម្ម ហើយត្រូវរក្សាទុក Copyright និង License ដូចមានចែងក្នុងឯកសារ [LICENSE](LICENSE)។
+**Non-Commercial License:** អ្នកអាចប្រើ កែប្រែ និងចែកចាយកូដនេះដោយឥតគិតថ្លៃ សម្រាប់តែគោលបំណងមិនមែនពាណិជ្ជកម្ម ហើយត្រូវរក្សាសិទ្ធិម្ចាស់កូដដើម ដូចមានចែងក្នុងឯកសារកម្មសិទ្ធ។
 
 ---
 
