@@ -51,6 +51,11 @@ function Home() {
       task.title.toLowerCase().includes(searchQuery.toLowerCase())
     )
 
+  // Bulk actions only touch selected tasks that are visible right now.
+  const visibleSelectedIds = selectedIds.filter((id) =>
+    filteredTasks.some((task) => task.id === id)
+  )
+
   const hasActiveSearch = searchQuery.trim().length > 0 && tasks.length > 0
 
   const handleToggleSelect = (id) => {
@@ -65,15 +70,15 @@ function Home() {
   }
 
   const handleBulkComplete = () => {
-    bulkComplete(selectedIds)
-    showToast(t('toast.bulkCompleted', { count: selectedIds.length }), 'success')
+    bulkComplete(visibleSelectedIds)
+    showToast(t('toast.bulkCompleted', { count: visibleSelectedIds.length }), 'success')
     setSelectedIds([])
     setSelectionMode(false)
   }
 
   const handleBulkDelete = () => {
-    bulkDelete(selectedIds)
-    showToast(t('toast.bulkTrashed', { count: selectedIds.length }), 'delete')
+    bulkDelete(visibleSelectedIds)
+    showToast(t('toast.bulkTrashed', { count: visibleSelectedIds.length }), 'delete')
     setSelectedIds([])
     setSelectionMode(false)
   }
@@ -134,7 +139,7 @@ function Home() {
         </div>
 
         <BulkActionBar
-          selectedCount={selectedIds.length}
+          selectedCount={visibleSelectedIds.length}
           onComplete={handleBulkComplete}
           onDelete={handleBulkDelete}
           onClear={() => setSelectedIds([])}
