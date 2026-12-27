@@ -34,7 +34,7 @@ function Trash() {
         {trashedTasks.length > 0 && (
           <button
             onClick={handleEmptyTrash}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-red-600 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
           >
             <Trash2 className="w-4 h-4" />
             {t('trash.empty')}
@@ -56,7 +56,7 @@ function Trash() {
                 <span className="text-slate-500 dark:text-slate-400 line-through">
                   {task.title}
                 </span>
-                <span className="block text-xs text-slate-400 dark:text-slate-500">
+                <span className="block text-xs text-slate-500 dark:text-slate-400">
                   {t('trash.deletedOn', { date: formatDate(task.deletedAt, locale) })}
                 </span>
               </div>
@@ -64,7 +64,7 @@ function Trash() {
                 <button
                   onClick={() => handleRestore(task.id)}
                   aria-label={t('trash.restoreLabel', { title: task.title })}
-                  className="flex items-center gap-1 text-sm text-indigo-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+                  className="flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
                 >
                   <RotateCcw className="w-4 h-4" />
                   {t('trash.restore')}
@@ -72,7 +72,7 @@ function Trash() {
                 <button
                   onClick={() => handlePermanentDelete(task.id)}
                   aria-label={t('trash.deleteForeverLabel', { title: task.title })}
-                  className="flex items-center gap-1 text-sm text-red-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"
+                  className="flex items-center gap-1 text-sm text-red-600 dark:text-red-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"
                 >
                   <XCircle className="w-4 h-4" />
                   {t('trash.deleteForever')}
