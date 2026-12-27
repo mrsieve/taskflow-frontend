@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'taskflow-tasks'
+export const STORAGE_KEY = 'taskflow-tasks'
 
 export function loadTasks() {
   try {
