@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { loadTasks, saveTasks } from '../utils/localStorage'
+import { STORAGE_KEY, loadTasks, saveTasks } from '../utils/localStorage'
 
 const TaskContext = createContext(null)
 
@@ -17,6 +17,18 @@ export function TaskProvider({ children }) {
       saveTasks(tasks)
     }
   }, [tasks, isLoading])
+
+  // Another tab changed the tasks, so reload them instead of overwriting them later.
+  useEffect(() => {
+    const handleStorage = (e) => {
+      // key is null when the whole localStorage was cleared.
+      if (e.key === STORAGE_KEY || e.key === null) {
+        setTasks(loadTasks())
+      }
+    }
+    window.addEventListener('storage', handleStorage)
+    return () => window.removeEventListener('storage', handleStorage)
+  }, [])
 
   const addTask = (title, priority = 'medium', dueDate = null, category = 'General') => {
     const newTask = {
